@@ -1,0 +1,74 @@
+[center][size=200][b][color=#1B5A85]✈️ ESTAFA · PARTE DEL BLOQUE 3 ✈️[/color][/b][/size]
+[size=120][b]¡Despega del fondo! sigue: premios del bloque 3, cómo va el bloque 4 y la caja del concurso[/b][/size]
+[i]Datos de battle-stats hasta el 3 de diciembre[/i][/center]
+
+[center][color=#A9D3EA]━━━━━━━━━━━━━━━━━━━━━━━━[/color][/center]
+
+[size=150][b]🏆 Bloque 3 (17–30 nov): cerrado[/b][/size]
+
+El tercer bloque del concurso ya ha terminado:
+[list]
+[*]👥 [b]31 pilotos premiados[/b], de los 111 que podían optar
+[*]💰 [b][color=#E0901A]396.480 cc a repartir[/color][/b]
+[*]🇪🇸 Factor nacional: [b][color=#C8372D]×0,56[/color][/b]. España voló menos que en las semanas 6–7 y eso rebajó los premios de todos
+[*]📈 Los pilotos del concurso pasaron de [b]131 SH[/b] a [b]223 SH[/b] en dos semanas: un [b][color=#3F8A20]+70 %[/color][/b]
+[/list]
+
+[center][img]https://raw.githubusercontent.com/CSBCoder/estafa/main/docs/img/2026-12/estafa-bloque3-resumen.png[/img][/center]
+
+[b]Lo más destacado:[/b]
+[list]
+[*]⭐ [b]Patateros[/b] fue el único en dar el gran salto: del P60–P80 al [b]P20–P40[/b] con [b]33 SH[/b] (18 la primera semana y 15 la segunda). [b]50.400 cc[/b].
+[*]🚀 [b]CobrettiFC[/b], [b]nikembo[/b] y [b]l3vant1n[/b] pasaron de no ganar ninguna SH a meterse en el P40–P60: [b]29.120 cc[/b] cada uno.
+[*]🔁 [b]21 pilotos se reactivaron[/b]: volvieron a ganar SH después de dos semanas sin ninguna.
+[/list]
+
+[center][img]https://raw.githubusercontent.com/CSBCoder/estafa/main/docs/img/2026-12/estafa-bloque3-premiados.png[/img][/center]
+
+[center][color=#A9D3EA]━━━━━━━━━━━━━━━━━━━━━━━━[/color][/center]
+
+[size=150][b]⏱️ Bloque 4 (1–14 dic): el torneo continúa[/b][/size]
+
+El concurso no para: [b]un bloque nuevo cada dos semanas[/b]. El bloque 4 acaba de empezar y [b]cierra el lunes 14 de diciembre[/b].
+[list]
+[*]👥 Compiten [b]110 pilotos[/b]: los del fondo (P60–P100) del bloque 3 y los que no ganaron ninguna SH
+[*]🔥 Arranque fuerte: [b]stufff[/b] ya ha pasado de no tener ninguna SH al [b]P20–P40[/b] con 8 SH en los primeros días
+[*]🇪🇸 Factor previsto: [b][color=#3F8A20]×1,78[/color][/b]. España va [b]un 15 % por encima[/b] en SH. Es muy pronto y se moverá mucho, pero [b]si seguimos así, los premios casi se doblan[/b]
+[*]💰 Desde el bloque 3, el tope es de [b]400.000 cc por bloque[/b]. Si los premios lo superan, se recortan todos en la misma proporción
+[/list]
+
+[center][img]https://raw.githubusercontent.com/CSBCoder/estafa/main/docs/img/2026-12/estafa-bloque4-estado.png[/img][/center]
+
+[b]¿Te toca?[/b] Si en el bloque 3 hiciste pocas SH o ninguna, [b]estás compitiendo ahora mismo[/b]. No hay que apuntarse. Para el gran premio ([b]P40–P60 → P20–P40[/b]) hoy bastan 6 SH, pero esa cifra subirá según avance el bloque.
+
+[center][color=#A9D3EA]━━━━━━━━━━━━━━━━━━━━━━━━[/color][/center]
+
+[size=150][b]🌐 La web, a tope[/b][/size]
+
+ESTAFA sigue funcionando y actualizándose sola [b]cada 3 días[/b], en la misma dirección: [url=https://estafa.netlify.app/]estafa.netlify.app[/url]
+[list]
+[*]🔎 [b]Busca tu nombre[/b] en la pestaña Torneo: verás tu nivel de salida, tus SH, tu premio y cuántas SH te faltan para el siguiente escalón
+[*]🔽 Con el desplegable puedes ver [b]cualquier bloque[/b], desde el primero hasta el próximo
+[*]📊 En [b]Estadísticas globales[/b] y [b]Pilotos[/b] tienes el farmeo de SH de toda España, semana a semana
+[/list]
+
+[center][color=#A9D3EA]━━━━━━━━━━━━━━━━━━━━━━━━[/color][/center]
+
+[size=150][b]💛 La caja del concurso: seguimos aceptando donaciones[/b][/size]
+
+Todos los premios salen de [b]donaciones de jugadores[/b]. Gracias a ellas:
+[list]
+[*]💰 Llevamos [b]1.840.000 cc donados[/b] y [b]913.147 cc repartidos[/b] en los bloques 1 y 2
+[*]🏦 Hay [b][color=#3F8A20]926.853 cc en caja[/color][/b]: con eso [b]pagamos el bloque 3, tenemos cubierto el bloque 4 entero y buena parte del 5[/b]
+[*]🙌 Mención especial para [b]Chuchi I[/b]: despegó del fondo en el bloque 2 y ahora ha donado [b]400.000 cc[/b] para que despeguen otros
+[/list]
+
+[center][img]https://raw.githubusercontent.com/CSBCoder/estafa/main/docs/img/2026-12/estafa-caja.png[/img][/center]
+
+[b]Poco a poco, hacemos esto sostenible en el tiempo.[/b] Bajamos el tope a 400.000 cc por bloque para que el dinero dure más, y cada donación alarga el concurso unas semanas. [b]Si quieres aportar[/b], aunque sea poco, mándame un mensaje privado. ¡Gracias a Divo, Chuchi I, Calvosotelo, gatoflauta y AL Toni!
+
+[center][color=#A9D3EA]━━━━━━━━━━━━━━━━━━━━━━━━[/color][/center]
+
+[center][size=130][b]Cada SH son 10 de oro para eEspaña. ¡Despega del fondo! ✈️🇪🇸[/b][/size]
+
+[i]Datos de [url=https://battle-stats.yurii.live/]battle-stats[/url], de driversti. Dudas y sugerencias, en los comentarios.[/i][/center]
