@@ -15,6 +15,8 @@ window.CONTA = {
     {fecha: "2026-11-17", tipo: "premios",    quien: "",            torneo: 2,    concepto: "Premios del bloque 2 (3–16 nov)", importe: 599999, nota: "Pagado. Si alguien lo devuelve, apuntar la devolución"},
     {fecha: "2026-11",    tipo: "donacion",   quien: "AL Toni",     torneo: null, concepto: "Donación",         importe: 40000,   nota: "Falta el día exacto"},
     {fecha: "2026-12",    tipo: "donacion",   quien: "moas",        torneo: null, concepto: "Donación",         importe: 400000,  nota: ""},
-    {fecha: "2026-12-05", tipo: "devolucion", quien: "",            torneo: 2,    concepto: "Devoluciones (cuadre de caja)", importe: 83847, nota: "Diferencia entre la caja real (926.853) y la calculada (843.006)"}
+    {fecha: "2026-12-05", tipo: "devolucion", quien: "",            torneo: 2,    concepto: "Devoluciones (cuadre de caja)", importe: 83847, nota: "Diferencia entre la caja real (926.853) y la calculada (843.006)"},
+    {fecha: "2026-12",    tipo: "donacion",   quien: "Calvosotelo", torneo: null, concepto: "Donación",         importe: 200000,  nota: ""},
+    {fecha: "2026-12",    tipo: "devolucion", quien: "",            torneo: 2,    concepto: "Premios no aceptados", importe: 47226, nota: "Apuntado al bloque 2 (el último pagado)"}
   ]
 };
