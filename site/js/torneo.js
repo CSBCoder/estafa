@@ -19,10 +19,15 @@ const erep=s=>REFN+Math.round((dt(s)-REF)/864e5);
 const money=v=>es(Math.round(v))+' '+CC;
 const fx=f=>'×'+es(f,2);
 const sg=v=>(v>0?'+':'')+pct(v);
-// Modo pagos (solo con ?pagos en la dirección, sin enlace desde la web): junto a cada piloto,
-// 🔍 lo busca en eRepublik y 💸 abre la página para donarle dinero (por su Citizen ID)
+// Modo pagos (solo con ?pagos en la dirección, sin enlace desde la web): junto a cada piloto, 💸 abre la página
+// de eRepublik para donarle (por su Citizen ID) y, si tiene premio, copia el importe para pegarlo en la casilla
 const PAGOS=/[?&]pagos(&|=|$)/.test(location.search);
-const elinks=(p,pay)=>PAGOS?` <a class="elink" href="https://www.erepublik.com/en/main/search/?q=${encodeURIComponent(D.names[p]).replace(/%20/g,'+')}" target="_blank" rel="noopener" title="Buscar a ${D.names[p].replace(/"/g,'&quot;')} en eRepublik">🔍</a><a class="elink" href="https://www.erepublik.com/en/economy/donate-money/${D.ids[p]}" target="_blank" rel="noopener" title="Donar${pay?' '+money(pay):''} a ${D.names[p].replace(/"/g,'&quot;')}">💸</a>`:'';
+const elinks=(p,pay)=>PAGOS?` <a class="elink" href="https://www.erepublik.com/en/economy/donate-money/${D.ids[p]}" target="_blank" rel="noopener" data-cc="${pay||''}" title="Donar${pay?' '+money(pay)+' (se copia al pulsar)':''} a ${D.names[p].replace(/"/g,'&quot;')}">💸${pay?` <small>${es(pay)}</small>`:''}</a>`:'';
+// Al pulsar 💸 se copia el importe sin puntos (p. ej. 50400) y se avisa abajo
+if(PAGOS)document.addEventListener('click',e=>{const a=e.target.closest('a.elink[data-cc]');if(!a||!a.dataset.cc)return;
+ const v=a.dataset.cc;try{navigator.clipboard.writeText(v).then(()=>toast(`Copiado: ${v} — pégalo en la casilla de la cantidad`),()=>toast(`Importe: ${v}`))}catch(_){toast(`Importe: ${v}`)}});
+function toast(txt){let t=document.getElementById('ptoast');if(!t){t=document.createElement('div');t.id='ptoast';document.body.appendChild(t)}
+ t.textContent=txt;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),3500)}
 const LAST=D.days[D.days.length-1];                  // último día con datos (siempre a medias)
 
 // Niveles: 0 sin SH, 1 P80–P100, 2 P60–P80, 3 P40–P60, 4 P20–P40, 5 P0–P20
