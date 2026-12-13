@@ -91,6 +91,8 @@ Normas acordadas con Josemi el 25 oct 2026:
 - **Sin presupuesto total ni bote final** en la web (quitados el 15 nov 2026). El dinero se lleva aparte en la contabilidad privada. Bloque 1: 726.180 sin tope → 599.989 cc pagados.
 - "SH para llegar" a un nivel = SH del último piloto que entra (posición floor(umbral·N)); "previsto al final" = el de los días completos × 14 / días completos.
 
+- **Modo pagos** (13 dic 2026): con `?pagos` en la dirección (p. ej. `estafa.netlify.app/?pagos#torneo/3`), junto a cada piloto de la pestaña Torneo y en su ficha salen 🔍 (búsqueda en eRepublik: `/en/main/search/?q=nombre+con+mas`) y 💸 (`/en/economy/donate-money/{Citizen ID}`). Sin enlace desde la web, como la contabilidad. Sin `?pagos` la web no cambia.
+
 ## El dashboard (site/js/estafa.js)
 
 - Arriba: barra de info, menú de pestañas, banner "ESTAFA" (objetivo de rol de 20.000 de oro por semana).

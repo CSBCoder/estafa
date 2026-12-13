@@ -19,6 +19,10 @@ const erep=s=>REFN+Math.round((dt(s)-REF)/864e5);
 const money=v=>es(Math.round(v))+' '+CC;
 const fx=f=>'×'+es(f,2);
 const sg=v=>(v>0?'+':'')+pct(v);
+// Modo pagos (solo con ?pagos en la dirección, sin enlace desde la web): junto a cada piloto,
+// 🔍 lo busca en eRepublik y 💸 abre la página para donarle dinero (por su Citizen ID)
+const PAGOS=/[?&]pagos(&|=|$)/.test(location.search);
+const elinks=(p,pay)=>PAGOS?` <a class="elink" href="https://www.erepublik.com/en/main/search/?q=${encodeURIComponent(D.names[p]).replace(/%20/g,'+')}" target="_blank" rel="noopener" title="Buscar a ${D.names[p].replace(/"/g,'&quot;')} en eRepublik">🔍</a><a class="elink" href="https://www.erepublik.com/en/economy/donate-money/${D.ids[p]}" target="_blank" rel="noopener" title="Donar${pay?' '+money(pay):''} a ${D.names[p].replace(/"/g,'&quot;')}">💸</a>`:'';
 const LAST=D.days[D.days.length-1];                  // último día con datos (siempre a medias)
 
 // Niveles: 0 sin SH, 1 P80–P100, 2 P60–P80, 3 P40–P60, 4 P20–P40, 5 P0–P20
@@ -113,7 +117,7 @@ function head(t){
  const left=nd(LAST,t.e)-1;
  const bar=t.st==='proximo'?`Empieza el martes ${dm(t.s)}: faltan ${nd(LAST,t.s)-1} días`:
   t.st==='curso'?`Día ${t.done} de ${DUR} · ${left>0?`quedan ${left} días`:'último día'}`:'Bloque cerrado';
- $('tnote').textContent=`un bloque cada ${DUR} días desde el ${dm(C.inicio)}`;
+ $('tnote').textContent=(PAGOS?'MODO PAGOS · ':'')+`un bloque cada ${DUR} días desde el ${dm(C.inicio)}`;
  $('thead').innerHTML=`<div class="tstat"><span class="tbadge ${t.st}">${STL[t.st]}</span><b>Bloque ${t.n}</b><span>${rg(t.s,t.e)} · days ${es(erep(t.s))}–${es(erep(t.e))} · nivel de salida: ${rg(t.q0,t.q1)}</span>
   <div class="tprog"><div class="track"><div style="width:${t.done/DUR*100}%"></div></div><span>${bar}</span></div></div>`;
  // Factor nacional
@@ -153,16 +157,16 @@ function card(){
  if(!row){
   const why=q&&q.f<=FONDO?(t.st==='proximo'?`De momento no entra en el bloque ${t.n}: lleva ${q.v} SH en ${rg(t.q0,t.q1)} (P${Math.ceil(q.f*100)}), fuera del P${Math.round(FONDO*100)}–P100. La lista se cierra el ${dm(t.q1)}.`:
    `No compite en el bloque ${t.n}: ${qtxt}, fuera del P${Math.round(FONDO*100)}–P100.`):`Cumple los requisitos (${qtxt}), pero no está en la lista de inscritos.`;
-  el.innerHTML=`<div class="tcard no"><h3>${name}</h3><p>${why}</p>
+  el.innerHTML=`<div class="tcard no"><h3>${name}${elinks(p,row&&row.pay)}</h3><p>${why}</p>
    ${r?`<p>En el bloque lleva <strong>${r.v} SH</strong> (puesto ${r.r} de ${t.tc.N}, P${Math.ceil(r.f*100)}).</p>`:''}</div>`;return}
- if(t.st==='proximo'){el.innerHTML=`<div class="tcard ok"><div class="big">Clasificado (provisional)</div><h3>${name}</h3>
+ if(t.st==='proximo'){el.innerHTML=`<div class="tcard ok"><div class="big">Clasificado (provisional)</div><h3>${name}${elinks(p,row&&row.pay)}</h3>
   <p>Saldría del nivel <strong>${LV[row.from]}</strong>: ${qtxt}. La lista se cierra el ${dm(t.q1)}.</p>
   <p>Si se mantiene, para cobrar en el bloque ${t.n} tendrá que subir de nivel con al menos ${row.need} SH.</p></div>`;return}
  const left=t.st==='curso'?Math.max(1,nd(LAST,t.e)-1):0,fin=t.st==='terminado';
  const big=row.pay?`${fin?'Premio':'Premio si acabara hoy'}: ${money(row.pay)}`:fin?'Sin premio':'Sin premio por ahora';
  const ladder=row.b?`${row.from===0&&row.b===PRZ[0]&&row.to>1?stepTxt(0):PRZ.map((v,i)=>i>=row.from&&i<row.to?`${stepTxt(i)} (${es(v)})`:null).filter(Boolean).join(' + ')} = ${money(row.b)} × ${es(t.FX.f,2)}${t.rec<1?` × ${pct(t.rec,0)} (recorte por el tope)`:''} = <strong>${money(row.pay)}</strong>`:'';
  const tp=row.tg?t.proj(row.tg):null,gtxt=row.gain>0?` (+${money(row.gain*t.FX.f*t.rec)})`:'';
- el.innerHTML=`<div class="tcard ${row.pay?'ok':'out'}"><div class="big">${big}</div><h3>${name}</h3>
+ el.innerHTML=`<div class="tcard ${row.pay?'ok':'out'}"><div class="big">${big}</div><h3>${name}${elinks(p,row&&row.pay)}</h3>
   <p>Salida: <strong>${LV[row.from]}</strong> (${q?`${q.v} SH en ${rg(t.q0,t.q1)}, P${Math.ceil(q.f*100)}`:`ninguna SH en ${rg(t.q0,t.q1)}`}).<br>${fin?'Llegada':'Ahora'}: <strong>${LV[row.to]}</strong> con ${row.tot} SH en el bloque (${t.W.filter(w=>w.a<=LAST).map((w,i)=>`semana ${i+1}: ${row.wk[i]}`).join(', ')})${r?` · puesto ${r.r} de ${t.tc.N}`:''}.</p>
   ${ladder?`<p>${ladder}.</p>`:row.why?`<p>${row.why[0].toUpperCase()+row.why.slice(1)}.</p>`:''}
   ${!fin&&row.tg>row.to&&row.goal!=null?`<p>Siguiente escalón, <strong>${LV[row.tg]}</strong>${gtxt}: ${row.falta?`le ${row.falta>1?'faltan':'falta'} <strong>${row.falta} SH</strong> con el corte de hoy`:'ya tiene las SH del corte de hoy'}${tp?`; se espera que el corte acabe en ≈ ${tp} SH, unas <strong>${es(Math.max(0,Math.ceil((Math.max(tp,row.goal)-row.tot)/left)))} SH al día</strong> los ${left} días que quedan`:''}.</p>`:''}
@@ -176,7 +180,7 @@ function table(){
  const show=ST.all?r:r.slice(0,40);
  $('thead2').innerHTML=`<tr>${pr?'':'<th class="n">Puesto</th>'}<th>Piloto</th><th class="n">${pr?'SH (provisional)':'Salida'}</th>${pr?'<th>Nivel de salida</th>':
   t.W.map((w,i)=>`<th class="n" title="${rg(w.a,w.b)}">Sem. ${i+1}</th>`).join('')+`<th class="n">SH</th><th>Nivel</th><th class="n">Premio</th>${t.st==='curso'?'<th>Siguiente escalón</th>':''}`}</tr>`;
- $('tbody').innerHTML=show.map(x=>`<tr class="${x.tot||pr?'':'zero'}">${pr?'':`<td class="n">${x.r?x.r.r:'—'}</td>`}<td class="pl"><button data-p="${x.p}">${x.name}</button></td>
+ $('tbody').innerHTML=show.map(x=>`<tr class="${x.tot||pr?'':'zero'}">${pr?'':`<td class="n">${x.r?x.r.r:'—'}</td>`}<td class="pl"><button data-p="${x.p}">${x.name}</button>${elinks(x.p,x.pay)}</td>
   <td class="n">${x.q?x.q.v:0} <span class="flat">${pr?'':LV[x.from]}</span></td>
   ${pr?`<td>${LV[x.from]}</td>`:x.wk.map(v=>`<td class="n">${v||'<span class="flat">·</span>'}</td>`).join('')+`<td class="n"><b>${x.tot}</b></td>
   <td><span class="lv l${x.to}">${LV[x.to]}</span>${x.to>x.from?' <span class="up">▲</span>':x.to<x.from?' <span class="down">▼</span>':''}</td>
