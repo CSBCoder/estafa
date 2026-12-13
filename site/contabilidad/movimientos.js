@@ -17,6 +17,7 @@ window.CONTA = {
     {fecha: "2026-12",    tipo: "donacion",   quien: "moas",        torneo: null, concepto: "Donación",         importe: 400000,  nota: ""},
     {fecha: "2026-12-05", tipo: "devolucion", quien: "",            torneo: 2,    concepto: "Devoluciones (cuadre de caja)", importe: 83847, nota: "Diferencia entre la caja real (926.853) y la calculada (843.006)"},
     {fecha: "2026-12",    tipo: "donacion",   quien: "Calvosotelo", torneo: null, concepto: "Donación",         importe: 200000,  nota: ""},
-    {fecha: "2026-12",    tipo: "devolucion", quien: "",            torneo: 2,    concepto: "Premios no aceptados", importe: 47226, nota: "Apuntado al bloque 2 (el último pagado)"}
+    {fecha: "2026-12",    tipo: "devolucion", quien: "",            torneo: 2,    concepto: "Premios no aceptados", importe: 47226, nota: "Apuntado al bloque 2 (el último pagado)"},
+    {fecha: "2026-12",    tipo: "premios",    quien: "",            torneo: 3,    concepto: "Premios del bloque 3 (17–30 nov)", importe: 396480, nota: "31 premiados, factor ×0,56, sin recorte (tope 400.000)"}
   ]
 };
