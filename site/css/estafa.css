@@ -261,3 +261,7 @@ b.gold{color:var(--gold)}
 .lv.l5{background:#d8efbb;border-color:#a9d46a;color:#3f7a06}
 #ttable{min-width:820px}
 #tpalm table{min-width:520px}
+
+/* Modo pagos (?pagos): enlaces a eRepublik junto a cada piloto */
+.elink{text-decoration:none!important;font-size:13px;margin-left:4px;padding:1px 3px;border-radius:3px}
+.elink:hover{background:var(--gold-soft)}
