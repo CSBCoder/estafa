@@ -104,6 +104,8 @@ Normas acordadas con Josemi el 25 oct 2026:
 - Semana 7 (13–19 oct): récord de 1.817 SH y 18.170 de oro.
 - Concurso "¡Despega del fondo!": pueden participar los pilotos del P60–P100 en las semanas 6–7 (55 con 6 SH o menos, más 36 sin SH). Ganan si entran en el P0–P40 de la semana del concurso (hacían falta unas 12–14 SH/semana). Premio: panes Q1 de una donación privada. Presupuesto y semana del concurso, por decidir.
 - Artículo para el foro en docs/ (BBCode phpBB, imágenes como URL_IMAGEN_n con descripción).
+- **Posts para el feed del juego** (13 dic 2026): máximo 280 caracteres, negrita con letras Unicode (𝗮𝘀𝗶́), iconos, título "ESTAFA · …". **Sin "¡Despega del fondo!"** (Josemi siempre lo borra) y **sin nombres de ganadores**. Sí: cifras, pilotos reactivados, la web y el cierre del bloque en curso.
+- Artículos del juego: "ESTAFA #n" (el #4, del bloque 3, en docs/articulo-estafa4-erepublik.txt), con la misma negrita Unicode. El juego no admite colores.
 
 ## Contabilidad (site/contabilidad/)
 
