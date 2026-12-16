@@ -20,6 +20,7 @@ window.CONTA = {
     {fecha: "2026-12",    tipo: "devolucion", quien: "",            torneo: 2,    concepto: "Premios no aceptados", importe: 47226, nota: "Apuntado al bloque 2 (el último pagado)"},
     {fecha: "2026-12",    tipo: "premios",    quien: "",            torneo: 3,    concepto: "Premios del bloque 3 (17–30 nov)", importe: 396480, nota: "31 premiados, factor ×0,56, sin recorte (tope 400.000)"},
     {fecha: "2026-12-13", tipo: "devolucion", quien: "",            torneo: 2,    concepto: "Premios del bloque 2 cancelados", importe: 45325, nota: "Cuadre de caja: real 822.924, calculado 777.599"},
-    {fecha: "2026-12-13", tipo: "donacion",   quien: "Josemi",      torneo: null, concepto: "Donación del organizador", importe: 100000, nota: ""}
+    {fecha: "2026-12-13", tipo: "donacion",   quien: "Josemi",      torneo: null, concepto: "Donación del organizador", importe: 100000, nota: ""},
+    {fecha: "2026-12-16", tipo: "devolucion", quien: "",            torneo: 3,    concepto: "Premios del bloque 3 caducados", importe: 89600, nota: "8 donaciones no aceptadas (day 6.966): Meditation Mode, x7BlueSea Vargas2Sfc, KOL1N, l3vant1n, Victor Rodriguez Balseiro, Sergio Salvage, sergio ramon, Personahumana"}
   ]
 };
