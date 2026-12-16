@@ -93,6 +93,14 @@ Normas acordadas con Josemi el 25 oct 2026:
 
 - **Modo pagos** (13 dic 2026): con `?pagos` en la dirección (p. ej. `estafa.netlify.app/?pagos#torneo/3`), junto a cada piloto de la pestaña Torneo y en su ficha sale 💸 con el importe (`/en/economy/donate-money/{Citizen ID}`); al pulsarlo se copia el importe sin puntos para pegarlo (la página de eRepublik no acepta la cantidad en la dirección, o no se sabe cómo). La lupa de búsqueda se quitó a petición de Josemi. Sin enlace desde la web, como la contabilidad. Sin `?pagos` la web no cambia.
 
+## Lotería ESTAFA del Niño (site/js/loteria.js + site/data/loteria.js, pestaña #loteria) · creada el 16 dic 2026
+
+- Boletos = SH ganadas en el bloque 5 (15–28 dic 2026). Quien comenta y/o da endorse al artículo del juego: boletos ×2 (`bonus` = lista de Citizen ID que pasa Josemi; `minimo_con_bonus` 0 por ahora).
+- Números de **4 cifras** (0000–9999), uno distinto por boleto, barajados con `semilla` fija (generador xmur3+mulberry32 en el navegador). Solo se enseñan con `cerrada: true` (después del 28 dic y con la lista de bonus completa); antes, solo cuántos boletos lleva cada uno.
+- Sorteo: **Lotería del Niño, 6 ene 2027**. Gana el boleto que coincide con las 4 últimas cifras del 1.º, 2.º y 3.º premio (`resultado`). Reparto 50/30/20 de 500.000 = 250.000 / 150.000 / 100.000.
+- El bote lo pone **Josemi aparte del presupuesto de ESTAFA**; las `donaciones` lo suben. **Premio desierto** (número sin boleto, lo normal con ~4.000 boletos para 10.000 números) → ese dinero pasa a la caja de ESTAFA (apuntarlo entonces en la contabilidad como donación).
+- Artículos: docs/articulo-loteria-phpbb.txt y docs/articulo-loteria-erepublik.txt (negrita Unicode).
+
 ## El dashboard (site/js/estafa.js)
 
 - Arriba: barra de info, menú de pestañas, banner "ESTAFA" (objetivo de rol de 20.000 de oro por semana).
