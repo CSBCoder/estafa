@@ -96,7 +96,7 @@ Normas acordadas con Josemi el 25 oct 2026:
 ## Lotería ESTAFA del Niño (site/js/loteria.js + site/data/loteria.js, pestaña #loteria) · creada el 16 dic 2026
 
 - Boletos = SH ganadas en el bloque 5 (15–28 dic 2026). Quien comenta y/o da endorse al artículo del juego: boletos ×2 (`bonus` = lista de Citizen ID que pasa Josemi; `minimo_con_bonus` 0 por ahora).
-- Números de **4 cifras** (0000–9999), uno distinto por boleto, barajados con `semilla` fija (generador xmur3+mulberry32 en el navegador). Solo se enseñan con `cerrada: true` (después del 28 dic y con la lista de bonus completa); antes, solo cuántos boletos lleva cada uno.
+- Números de **4 cifras** (0000–9999), uno distinto por boleto, barajados con `semilla` fija (generador xmur3+mulberry32 en el navegador). Con `cerrada: false` la pestaña solo anuncia la lotería (bote, premios, normas), sin boletos ni números: Josemi no quiere enseñarlos hasta que acabe el bloque. Con `cerrada: true` (después del 28 dic y con la lista de bonus completa) salen boletos, buscador y números.
 - Sorteo: **Lotería del Niño, 6 ene 2027**. Gana el boleto que coincide con las 4 últimas cifras del 1.º, 2.º y 3.º premio (`resultado`). Reparto 50/30/20 de 500.000 = 250.000 / 150.000 / 100.000.
 - El bote lo pone **Josemi aparte del presupuesto de ESTAFA**; las `donaciones` lo suben. **Premio desierto** (número sin boleto, lo normal con ~4.000 boletos para 10.000 números) → ese dinero pasa a la caja de ESTAFA (apuntarlo entonces en la contabilidad como donación).
 - Artículos: docs/articulo-loteria-phpbb.txt y docs/articulo-loteria-erepublik.txt (negrita Unicode).

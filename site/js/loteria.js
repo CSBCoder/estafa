@@ -27,6 +27,9 @@ if(N<=TOT){const rnd=mulberry(seedFn(L.semilla||'')());const nums=[...Array(TOT)
  for(let i=TOT-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[nums[i],nums[j]]=[nums[j],nums[i]]}
  let k=0;P.forEach(x=>{for(let i=0;i<x.n;i++){const v=nums[k++];x.nums.push(v);owner.set(v,x)}x.nums.sort((a,b)=>a-b)})}
 const SHOWN=!!L.cerrada&&N<=TOT;
+// Hasta que Josemi cierre la lista (después del último día del bloque) no se enseñan boletos ni números:
+// la página solo anuncia la lotería, el bote y las normas.
+const OPEN=!!L.cerrada;
 
 // Bote y premios
 const donado=(L.donaciones||[]).reduce((s,d)=>s+(+d.cc||0),0),BOTE=(L.bote_base||0)+donado;
@@ -39,14 +42,17 @@ const pAny=n=>1-PR.reduce((q,_,i)=>q*(1-n/(TOT-i)),1);
 
 const MESL=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const dLong=s=>{const d=dt(s);return d.getDate()+' de '+MESL[d.getMonth()]};
-const STL={proximo:'Próximamente',curso:'Sumando boletos',terminado:SHOWN?(drawn?'Sorteada':'Números repartidos'):'Bloque cerrado'};
+const STL={proximo:'Próximamente',curso:OPEN?'Sumando boletos':'En juego',terminado:SHOWN?(drawn?'Sorteada':'Números repartidos'):'Bloque cerrado'};
 const stc=drawn?'terminado':st==='curso'?'curso':st==='proximo'?'proximo':'terminado';
 
 $('lnote').textContent=`${pad(0)}–${pad(TOT-1)} · sorteo: ${L.sorteo_nombre}, ${dLong(L.sorteo)}`;
 $('lhead').innerHTML=`<div class="tstat"><span class="tbadge ${stc}">${STL[st]}</span><b>${L.nombre}</b><span>boletos: SH del ${fmtR(dt(L.desde),dt(L.hasta))}</span></div>`;
+$('lboletos').hidden=!OPEN;
+$('laviso').innerHTML=OPEN?'':`<div class="tcard out" style="margin-top:14px"><div class="big">Los boletos se publican al cerrar el bloque</div>
+ <p>Cada SH que ganes del ${dLong(L.desde)} al ${dLong(L.hasta)} será un boleto (×${MUL} si comentas o das endorse al artículo). Cuando acabe el bloque, aquí podrás buscar tu nombre y ver tus boletos y tus números, <strong>antes del sorteo del ${dLong(L.sorteo)}</strong>.</p></div>`;
 $('lkpis').innerHTML=[
  ['gold',money(BOTE),'Bote',donado?`${money(L.bote_base)} + ${money(donado)} de donaciones`:'fuera del presupuesto de ESTAFA · las donaciones lo suben'],
- ['',es(N),st==='curso'?'Boletos hasta hoy':'Boletos',`${P.length} pilotos · ${pct(N/TOT,0)} de los ${es(TOT)} números`],
+ OPEN?['',es(N),'Boletos',`${P.length} pilotos · ${pct(N/TOT,0)} de los ${es(TOT)} números`]:['',fmtR(dt(L.desde),dt(L.hasta)),'Boletos','cada SH de esos días es un boleto · se publican al cerrar'],
  ['',bonus.size?`×${MUL}`:'—',`Boletos ×${MUL}`,bonus.size?`${bonus.size} pilotos por comentar o dar endorse`:'comenta o da endorse al artículo'],
  ['',dLong(L.sorteo),'Sorteo',`${L.sorteo_nombre}: 1.º, 2.º y 3.º premio`]
 ].map(([c,v,l,s])=>`<div class="kpi ${c}"><span class="l">${l}</span><span class="v">${v}</span><span class="s">${s}</span></div>`).join('');
