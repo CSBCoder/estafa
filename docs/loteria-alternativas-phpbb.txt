@@ -73,9 +73,12 @@ Con [b]el Gordo de la Lotería de Navidad del 22 de diciembre[/b]: los boletos s
 ---------------------------------------------------------------------
  ALTERNATIVA C · "EL GORDO DEL AIRE" (número en cada SH)
  La más de rol y la más navideña: cada SH trae su propio número
- (las dos últimas cifras del daño con el que se ganó). Si coincide
- con la terminación del Gordo de Navidad, premio. No hace falta
- sortear nada: el número ya está en la medalla.
+ (las dos últimas cifras del ID de la batalla). Si coincide con la
+ terminación del Gordo de Navidad, premio. No hace falta sortear
+ nada: el número ya está en la medalla.
+ Se usa el ID de la batalla y no el daño porque el daño acaba en 00
+ tres veces más que en otros números (y se podría buscar a propósito);
+ el ID de la batalla nadie lo elige.
 ---------------------------------------------------------------------
 
 [center][size=200][b][color=#1B5A85]🎄 ESTAFA · EL GORDO DEL AIRE 🎄[/color][/b][/size]
@@ -86,13 +89,14 @@ Con [b]el Gordo de la Lotería de Navidad del 22 de diciembre[/b]: los boletos s
 [size=150][b]🎫 Tu número está en tu medalla[/b][/size]
 [list]
 [*]✈️ Cada SH ganada del [b]15 al 21 de diciembre[/b] es un décimo.
-[*]🔢 Su número son [b]las dos últimas cifras del daño[/b] con el que la ganaste. Si ganaste una SH con 37.482 de daño, tu décimo es el [b]82[/b].
+[*]🔢 Su número son [b]las dos últimas cifras del ID de la batalla[/b] donde la ganaste. Si ganaste una SH en la batalla 812.347, tu décimo es el [b]47[/b].
+[*]🤝 Los que ganáis SH en la misma batalla [b]compartís número[/b], como una peña de lotería. Si toca, toca a todos.
 [*]📋 Todos los décimos, con su número, salen en [url=https://estafa.netlify.app/]estafa.netlify.app[/url] antes del sorteo.
 [/list]
 
 [size=150][b]💰 Premios (bote de 150.000 cc)[/b][/size]
 [list]
-[*]🎄 [b]Terminación del Gordo[/b] (las dos últimas cifras): [b]100.000 cc[/b] a repartir entre todos los décimos que coincidan
+[*]🎄 [b]Terminación del Gordo[/b] (las dos últimas cifras): [b]100.000 cc[/b] a repartir entre todos los décimos que coincidan (salen unos 18 por semana)
 [*]🔔 [b]Última cifra del Gordo[/b] ("la pedrea del aire"): [b]50.000 cc[/b] a repartir entre todos los que acaben en ese número
 [/list]
 Si nadie acierta la terminación, esos 100.000 cc se suman a la pedrea.
